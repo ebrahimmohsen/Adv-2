@@ -79,6 +79,13 @@ namespace Adv_2
 
             #endregion
 
+            #region Q7 
+            Queue<object> mixedQueue = new Queue<object>();
+            mixedQueue.Enqueue(1);
+            mixedQueue.Enqueue("Apple");
+            mixedQueue.Enqueue(5.28);
+            #endregion
+
         }
     }
 }
