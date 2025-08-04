@@ -30,6 +30,16 @@ namespace Adv_2
 
             #endregion
 
+            #region Q3 Given a Queue, implement a function to reverse the elements of a queue using a stack
+            Queue<int> ReverseQueue(Queue<int> queue)
+            {
+                Stack<int> stack = new Stack<int>();
+                while (queue.Count > 0) stack.Push(queue.Dequeue());
+                while (stack.Count > 0) queue.Enqueue(stack.Pop());
+                return queue;
+            }
+
+            #endregion
 
         }
     }
