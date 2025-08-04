@@ -63,6 +63,13 @@ namespace Adv_2
 
             #endregion
 
+            #region Q5 Given an array, implement a function to remove duplicate elements from an array.
+            int[] RemoveDuplicates(int[] arr)
+            {
+                return arr.Distinct().ToArray();
+            }
+
+            #endregion
 
         }
     }
