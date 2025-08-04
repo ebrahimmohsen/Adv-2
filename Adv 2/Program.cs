@@ -41,6 +41,29 @@ namespace Adv_2
 
             #endregion
 
+
+            #region Q4 Given a Stack, implement a function to check if a string of parentheses is balanced using a stack
+            bool IsBalanced(string s)
+            {
+                Stack<char> stack = new Stack<char>();
+                foreach (char c in s)
+                {
+                    if ("([{".Contains(c)) stack.Push(c);
+                    else if (")]}".Contains(c))
+                    {
+                        if (stack.Count == 0) return false;
+                        char top = stack.Pop();
+                        if ((c == ')' && top != '(') ||
+                            (c == ']' && top != '[') ||
+                            (c == '}' && top != '{')) return false;
+                    }
+                }
+                return stack.Count == 0;
+            }
+
+            #endregion
+
+
         }
     }
 }
