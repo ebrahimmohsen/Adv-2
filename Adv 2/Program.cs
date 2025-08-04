@@ -155,6 +155,18 @@ namespace Adv_2
             }
 
             #endregion
+
+            #region Q11 Given a queue reverse first K elements of a queue, keeping the remaining elements in the same order
+            Queue<int> ReverseFirstK(Queue<int> queue, int k)
+            {
+                Stack<int> stack = new Stack<int>();
+                for (int i = 0; i < k; i++) stack.Push(queue.Dequeue());
+                while (stack.Count > 0) queue.Enqueue(stack.Pop());
+                int size = queue.Count;
+                for (int i = 0; i < size - k; i++) queue.Enqueue(queue.Dequeue());
+                return queue;
+            }
+            #endregion
         }
     }
 }
