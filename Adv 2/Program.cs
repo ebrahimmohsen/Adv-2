@@ -135,6 +135,26 @@ namespace Adv_2
                 return result;
             }
             #endregion
+
+            #region Q10 Given an ArrayList of integers and a target sum, find if there is a contiguous sub list that sums up to the target
+            List<int> FindSublistWithSum(int[] arr, int target)
+            {
+                for (int i = 0; i < arr.Length; i++)
+                {
+                    int sum = 0;
+                    List<int> sublist = new List<int>();
+                    for (int j = i; j < arr.Length; j++)
+                    {
+                        sum += arr[j];
+                        sublist.Add(arr[j]);
+                        if (sum == target) return sublist;
+                        if (sum > target) break;
+                    }
+                }
+                return new List<int>(); // Not found
+            }
+
+            #endregion
         }
     }
 }
