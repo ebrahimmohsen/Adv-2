@@ -112,6 +112,29 @@ namespace Adv_2
                     stack.Push(temp.Pop()); 
             }
             #endregion
+
+            #region Q9 Given two arrays, find their intersection. Each element in the result should appear as many times as it shows in both arrays.
+            List<int> FindIntersection(int[] a, int[] b)
+            {
+                Dictionary<int, int> dict = new Dictionary<int, int>();
+                foreach (int num in a)
+                {
+                    if (!dict.ContainsKey(num)) dict[num] = 0;
+                    dict[num]++;
+                }
+
+                List<int> result = new List<int>();
+                foreach (int num in b)
+                {
+                    if (dict.ContainsKey(num) && dict[num] > 0)
+                    {
+                        result.Add(num);
+                        dict[num]--;
+                    }
+                }
+                return result;
+            }
+            #endregion
         }
     }
 }
