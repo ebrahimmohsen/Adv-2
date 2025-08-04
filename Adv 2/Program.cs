@@ -71,6 +71,14 @@ namespace Adv_2
 
             #endregion
 
+            #region Q6 Given an array list , implement a function to remove all odd numbers from it
+            int[] RemoveOdds(int[] arr)
+            {
+                return arr.Where(n => n % 2 == 0).ToArray();
+            }
+
+            #endregion
+
         }
     }
 }
