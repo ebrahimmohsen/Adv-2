@@ -5,7 +5,7 @@ namespace Adv_2
     {
         static void Main(string[] args)
         {
-            #region Q1 1. Given an array  consists of  numbers with size N and number of queries, in each query you will be given an integer X, and you should print how many numbers in array that is greater than  X
+            #region Q1 Given an array  consists of  numbers with size N and number of queries, in each query you will be given an integer X, and you should print how many numbers in array that is greater than  X
             void CountGreaterThanX()
             {
                 int[] array = { 11, 5, 3 };
@@ -19,6 +19,18 @@ namespace Adv_2
             }
 
             #endregion
+
+            #region Q2 Given a number N and an array of N numbers. Determine if it's palindrome or not.
+            bool IsPalindrome(int[] arr)
+            {
+                for (int i = 0; i < arr.Length / 2; i++)
+                    if (arr[i] != arr[arr.Length - 1 - i]) return false;
+                return true;
+            }
+
+            #endregion
+
+
         }
     }
 }
