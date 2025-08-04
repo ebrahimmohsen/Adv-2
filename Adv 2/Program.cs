@@ -86,6 +86,32 @@ namespace Adv_2
             mixedQueue.Enqueue(5.28);
             #endregion
 
+            #region Q8 Create a function that pushes a series of integers onto a stack. Then, search for a target integer in the stack. If the target is found, print a message indicating that the target was found how many elements were checked before finding the target (“Target was found successfully and the count = 5”). If the target is not found, print a message indicating that the target was not found(“Target was not found”).
+            void SearchInStack(Stack<int> stack, int target)
+            {
+                int count = 0;
+                Stack<int> temp = new Stack<int>();
+                bool found = false;
+
+                while (stack.Count > 0)
+                {
+                    int val = stack.Pop();
+                    temp.Push(val);
+                    count++;
+                    if (val == target)
+                    {
+                        Console.WriteLine($"Target was found successfully and the count = {count}");
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) Console.WriteLine("Target was not found");
+
+                while (temp.Count > 0)
+                    stack.Push(temp.Pop()); 
+            }
+            #endregion
         }
     }
 }
